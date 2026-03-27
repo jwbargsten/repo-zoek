@@ -4,24 +4,8 @@
   "description": "",
   "license": "Apache-2.0",
   "author": "Joachim Bargsten <jw@bargsten.org> (https://bargsten.org/)",
-  "main": "bin/index.js",
   "bin": {
-    "repo-zoek": "./bin/index.js"
-  },
-  "files": [
-    "bin"
-  ],
-  "scripts": {
-    "build": "npm run clean && tsc --build src && chmod +x bin/index.js",
-    "check-ts": "tsc --noEmit",
-    "clean": "rm -rf bin; mkdir -p bin",
-    "dist": "npm run build && npm pack",
-    "fmt": "prettier --write .",
-    "lint": "eslint src test",
-    "lint:fix": "eslint --fix src test",
-    "prepare": "npm run build",
-    "pretest": "npm run lint",
-    "test": "cross-env NODE_OPTIONS=\"--no-warnings --experimental-vm-modules\" jest test"
+    "repo-zoek": "src/index.ts"
   },
   "dependencies": {
     "@octokit/core": "^3.6.0",
@@ -30,11 +14,15 @@
     "inquirer": "^8.2.1",
     "tough-cookie": "^4.0.0"
   },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
   "devDependencies": {
     "@octokit/types": "^6.34.0",
     "@types/inquirer": "^8.2.0",
     "@types/jest": "^27.4.1",
     "@types/node": "^17.0.21",
+    "@types/bun": "latest",
     "@typescript-eslint/eslint-plugin": "^5.14.0",
     "@typescript-eslint/parser": "^5.14.0",
     "cross-env": "^7.0.3",
@@ -53,14 +41,5 @@
     "ts-node": "^10.6.0",
     "tslib": "^2.3.1",
     "typescript": "^4.6.2"
-  },
-  "engines": {
-    "node": "^12.20.0 || ^14.13.1 || >=16.0.0"
-  },
-  "importSort": {
-    ".js, .jsx, .ts, .tsx": {
-      "style": "module",
-      "parser": "typescript"
-    }
   }
 }
